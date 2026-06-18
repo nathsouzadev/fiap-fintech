@@ -1,0 +1,145 @@
+/* ============================================================
+   Fintech Dashboard — Custom CSS
+   Covers: scrollbar, glow background, mobile table-to-card
+   All layout and color via Tailwind utility classes in HTML.
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   Custom scrollbar
+   ---------------------------------------------------------- */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #484848;
+}
+
+/* ----------------------------------------------------------
+   Material Symbols variant settings
+   ---------------------------------------------------------- */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* ----------------------------------------------------------
+   Radial glow utility
+   Used as an absolute-positioned decorative element.
+   ---------------------------------------------------------- */
+.glow-primary {
+  position: absolute;
+  top: -10%;
+  left: 20%;
+  width: 40%;
+  height: 40%;
+  background: rgba(114, 254, 143, 0.05);
+  border-radius: 9999px;
+  filter: blur(120px);
+  pointer-events: none;
+}
+
+/* ----------------------------------------------------------
+   Mobile table to card list transformation
+   Active only below 768px.
+   Uses data-label attributes on <td> for column headers.
+   ---------------------------------------------------------- */
+@media (max-width: 767px) {
+  /* Hide the desktop table header */
+  .transactions-table thead {
+    display: none;
+  }
+
+  /* Each row becomes a flex card */
+  .transactions-table tbody tr {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 0.75rem;
+    margin: 0.5rem 1rem;
+    padding: 1rem;
+    gap: 0.5rem;
+    background: rgba(25, 26, 26, 0.5);
+  }
+
+  /* Remove the table dividers on mobile */
+  .transactions-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem 0;
+  }
+
+  /* Each cell becomes a labeled row */
+  .transactions-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.25rem 0;
+    font-size: 0.875rem;
+  }
+
+  /* Label pulled from data-label attribute */
+  .transactions-table td[data-label]::before {
+    content: attr(data-label);
+    font-size: 0.625rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+    color: #767575;
+    flex-shrink: 0;
+    margin-right: 0.75rem;
+  }
+
+  /* Description cell: icon + text, no label prefix */
+  .transactions-table td.td-description {
+    justify-content: flex-start;
+  }
+
+  .transactions-table td.td-description::before {
+    display: none;
+  }
+
+  /* Period selector hidden on mobile */
+  .period-selector {
+    display: none;
+  }
+
+  /* Search input collapses */
+  .search-input-wrapper {
+    width: 2.5rem;
+    overflow: hidden;
+    transition: width 200ms ease;
+  }
+
+  .search-input-wrapper input {
+    width: 0;
+    padding-left: 2.25rem;
+    padding-right: 0;
+  }
+}
+
+/* ----------------------------------------------------------
+   CTA button hover enhancement
+   ---------------------------------------------------------- */
+.btn-cta {
+  transition: background-color 150ms ease, transform 100ms ease,
+    box-shadow 150ms ease;
+}
+
+.btn-cta:hover {
+  background-color: #72fe8f;
+  box-shadow: 0 0 20px rgba(114, 254, 143, 0.25);
+}
+
+.btn-cta:active {
+  transform: scale(0.98);
+}

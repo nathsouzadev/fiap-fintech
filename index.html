@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fintech — Transaction Hub</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Tailwind config (must load after CDN so `tailwind` global exists) -->
+  <script src="tailwind.config.js"></script>
+
+  <!-- Google Fonts: Manrope + Inter -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Material Symbols Outlined (icon font — zero JS) -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Custom CSS: scrollbar, glow, mobile table cards -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-background text-on-background font-body flex flex-col md:flex-row md:h-screen md:overflow-hidden">
+
+  <!-- ========================================================
+       SIDEBAR (desktop: w-72 | tablet: w-20 icon-rail | mobile: hidden)
+       ======================================================== -->
+  <aside
+    class="hidden md:flex md:w-20 lg:w-72 bg-surface-container border-r border-white/5 flex-col z-50 flex-shrink-0"
+    aria-label="Navegação principal"
+  >
+    <!-- Brand -->
+    <div class="p-6 lg:p-8">
+      <span class="text-2xl font-black text-primary tracking-tighter font-headline">
+        <span class="hidden lg:inline">Fintech</span>
+        <span class="material-symbols-outlined text-primary lg:hidden" aria-hidden="true">payments</span>
+      </span>
+    </div>
+
+    <!-- Primary nav -->
+    <nav class="flex-1 px-2 lg:px-4 space-y-2" aria-label="Menu">
+      <a
+        href="#"
+        class="flex items-center gap-3 px-3 lg:px-4 py-3 rounded-xl bg-primary/10 text-primary font-semibold transition-all"
+        aria-current="page"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">payments</span>
+        <span class="hidden lg:inline">Transações</span>
+      </a>
+      <a
+        href="#"
+        class="flex items-center gap-3 px-3 lg:px-4 py-3 rounded-xl text-on-surface-variant hover:bg-white/5 hover:text-on-surface transition-all"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">category</span>
+        <span class="hidden lg:inline">Categorias</span>
+      </a>
+      <a
+        href="#"
+        class="flex items-center gap-3 px-3 lg:px-4 py-3 rounded-xl text-on-surface-variant hover:bg-white/5 hover:text-on-surface transition-all"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">analytics</span>
+        <span class="hidden lg:inline">Relatórios</span>
+      </a>
+      <a
+        href="#"
+        class="flex items-center gap-3 px-3 lg:px-4 py-3 rounded-xl text-on-surface-variant hover:bg-white/5 hover:text-on-surface transition-all"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">settings</span>
+        <span class="hidden lg:inline">Configurações</span>
+      </a>
+    </nav>
+
+    <!-- User card -->
+    <div class="p-4 lg:p-6 mt-auto border-t border-white/5">
+      <div class="flex items-center gap-3 mb-4 lg:mb-6">
+        <div
+          class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30 flex-shrink-0"
+          aria-hidden="true"
+        >
+          <span class="text-primary font-bold text-sm">JS</span>
+        </div>
+        <div class="hidden lg:block">
+          <p class="text-sm font-bold">João Silva</p>
+          <p class="text-[10px] text-outline uppercase tracking-wider">Membro Platinum</p>
+        </div>
+      </div>
+      <button
+        class="w-full flex items-center gap-2 text-on-surface-variant hover:text-error transition-colors text-sm font-medium"
+        aria-label="Sair do terminal"
+        type="button"
+      >
+        <span class="material-symbols-outlined text-sm" aria-hidden="true">logout</span>
+        <span class="hidden lg:inline">Sair do terminal</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ========================================================
+       MAIN AREA
+       ======================================================== -->
+  <main class="flex-1 flex flex-col min-w-0 bg-background relative md:overflow-hidden">
+
+    <!-- Radial glow decoration -->
+    <div class="glow-primary" aria-hidden="true"></div>
+
+    <!-- ======================================================
+         MOBILE TOP BAR (visible below md)
+         ====================================================== -->
+    <div class="md:hidden flex items-center justify-between px-4 h-16 border-b border-white/5 bg-surface-container/80 z-20 flex-shrink-0">
+      <span class="text-xl font-black text-primary tracking-tighter font-headline">Fintech</span>
+      <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">menu</span>
+    </div>
+
+    <!-- ======================================================
+         MOBILE NAV STRIP (horizontal scroll, below md)
+         ====================================================== -->
+    <nav
+      class="md:hidden flex gap-1 px-3 py-2 border-b border-white/5 overflow-x-auto z-20 flex-shrink-0"
+      aria-label="Menu mobile"
+    >
+      <a
+        href="#"
+        class="flex items-center gap-2 px-3 py-2 rounded-xl bg-primary/10 text-primary font-semibold text-sm whitespace-nowrap flex-shrink-0 transition-all"
+        aria-current="page"
+      >
+        <span class="material-symbols-outlined text-base" aria-hidden="true">payments</span>
+        Transações
+      </a>
+      <a
+        href="#"
+        class="flex items-center gap-2 px-3 py-2 rounded-xl text-on-surface-variant hover:bg-white/5 text-sm whitespace-nowrap flex-shrink-0 transition-all"
+      >
+        <span class="material-symbols-outlined text-base" aria-hidden="true">category</span>
+        Categorias
+      </a>
+      <a
+        href="#"
+        class="flex items-center gap-2 px-3 py-2 rounded-xl text-on-surface-variant hover:bg-white/5 text-sm whitespace-nowrap flex-shrink-0 transition-all"
+      >
+        <span class="material-symbols-outlined text-base" aria-hidden="true">analytics</span>
+        Relatórios
+      </a>
+      <a
+        href="#"
+        class="flex items-center gap-2 px-3 py-2 rounded-xl text-on-surface-variant hover:bg-white/5 text-sm whitespace-nowrap flex-shrink-0 transition-all"
+      >
+        <span class="material-symbols-outlined text-base" aria-hidden="true">settings</span>
+        Configurações
+      </a>
+    </nav>
+
+    <!-- ======================================================
+         HEADER
+         ====================================================== -->
+    <header class="px-4 md:px-8 h-auto md:h-24 py-4 md:py-0 flex flex-col md:flex-row md:items-center justify-between border-b border-white/5 z-20 gap-3 md:gap-0 flex-shrink-0">
+      <div>
+        <h1 class="text-xl md:text-2xl font-extrabold font-headline text-on-surface tracking-tight">
+          Transaction <span class="text-primary">Hub</span>
+        </h1>
+        <p class="text-xs text-on-surface-variant uppercase tracking-widest mt-0.5">Seu histórico de transações</p>
+      </div>
+
+      <!-- CTA: visual only, no JS, no link -->
+      <button
+        class="btn-cta bg-primary-container text-on-primary-container font-extrabold px-5 md:px-6 py-3 rounded-xl flex items-center gap-2 shadow-lg shadow-primary/10 w-full md:w-auto justify-center"
+        type="button"
+        aria-label="Nova Transação"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">add</span>
+        <span class="font-headline tracking-wide uppercase text-sm">Nova Transação</span>
+      </button>
+    </header>
+
+    <!-- ======================================================
+         CONTENT AREA
+         ====================================================== -->
+    <div class="flex flex-col p-4 md:p-8 gap-4 md:gap-8 z-10 md:flex-1 md:overflow-hidden">
+
+      <!-- ====================================================
+           KPI CARDS
+           ==================================================== -->
+      <section class="flex flex-col md:flex-row gap-4 md:gap-6 w-full" aria-label="Resumo financeiro">
+
+        <!-- Entradas -->
+        <div class="flex-1 bg-surface-container p-5 md:p-6 rounded-2xl border border-white/5 hover:border-primary/20 transition-all cursor-default">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="material-symbols-outlined text-primary text-sm" aria-hidden="true">trending_up</span>
+            <p class="text-[10px] text-outline uppercase font-bold tracking-widest">Entradas</p>
+          </div>
+          <p class="text-2xl md:text-3xl font-extrabold text-primary font-headline whitespace-nowrap">R$ 12.450,00</p>
+        </div>
+
+        <!-- Saídas -->
+        <div class="flex-1 bg-surface-container p-5 md:p-6 rounded-2xl border border-white/5 hover:border-error/20 transition-all cursor-default">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="material-symbols-outlined text-error text-sm" aria-hidden="true">trending_down</span>
+            <p class="text-[10px] text-outline uppercase font-bold tracking-widest">Saídas</p>
+          </div>
+          <p class="text-2xl md:text-3xl font-extrabold text-error font-headline whitespace-nowrap">R$ 4.215,80</p>
+        </div>
+
+        <!-- Saldo Líquido (highlighted) -->
+        <div class="flex-1 bg-primary/5 p-5 md:p-6 rounded-2xl border border-primary/20 hover:bg-primary/10 transition-all cursor-default">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="material-symbols-outlined text-on-surface text-sm" aria-hidden="true">account_balance_wallet</span>
+            <p class="text-[10px] text-primary uppercase font-bold tracking-widest">Saldo Líquido</p>
+          </div>
+          <p class="text-2xl md:text-3xl font-extrabold text-on-surface font-headline whitespace-nowrap">R$ 8.234,20</p>
+        </div>
+
+      </section>
+
+      <!-- ====================================================
+           TRANSACTIONS CARD
+           ==================================================== -->
+      <section
+        class="flex-1 flex flex-col bg-surface-container/50 rounded-3xl border border-white/5 overflow-hidden min-h-0"
+        aria-label="Transações recentes"
+      >
+
+        <!-- Card header -->
+        <div class="p-4 md:p-6 border-b border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-surface-container/30 flex-shrink-0">
+          <h2 class="font-bold font-headline flex items-center gap-2 text-on-surface">
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">list</span>
+            Transações Recentes
+          </h2>
+
+          <div class="flex items-center gap-3">
+
+            <!-- Period selector (hidden on mobile via CSS) -->
+            <div
+              class="period-selector flex items-center bg-surface-container-highest rounded-xl p-1 border border-white/5 shadow-inner"
+              aria-label="Período selecionado"
+            >
+              <button
+                class="p-1 hover:bg-white/10 rounded-lg text-outline transition-colors"
+                type="button"
+                aria-label="Período anterior"
+              >
+                <span class="material-symbols-outlined text-sm" aria-hidden="true">chevron_left</span>
+              </button>
+              <div class="px-2 py-1 flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-xs" aria-hidden="true">calendar_today</span>
+                <span class="text-[11px] font-semibold text-on-surface">05/10/23 - 12/10/23</span>
+              </div>
+              <button
+                class="p-1 hover:bg-white/10 rounded-lg text-outline transition-colors"
+                type="button"
+                aria-label="Próximo período"
+              >
+                <span class="material-symbols-outlined text-sm" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+
+            <!-- Search input -->
+            <div class="search-input-wrapper relative">
+              <span
+                class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm"
+                aria-hidden="true"
+              >search</span>
+              <input
+                class="bg-surface-container-highest border border-white/5 rounded-xl pl-9 pr-4 py-2 text-xs focus:ring-1 focus:ring-primary/50 focus:border-primary/50 w-48 md:w-64 text-on-surface placeholder:text-outline transition-all"
+                type="text"
+                placeholder="Buscar transação..."
+                aria-label="Buscar transação"
+              />
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Transactions table -->
+        <div class="flex-1 overflow-y-auto custom-scrollbar">
+          <table class="w-full text-left border-collapse transactions-table">
+            <thead class="sticky top-0 bg-surface-container z-10 shadow-sm">
+              <tr class="text-[10px] text-outline uppercase tracking-[0.2em] border-b border-white/5">
+                <th scope="col" class="px-4 md:px-8 py-4 font-semibold">Data</th>
+                <th scope="col" class="px-4 md:px-8 py-4 font-semibold">Descrição</th>
+                <th scope="col" class="px-4 md:px-8 py-4 font-semibold">Categoria</th>
+                <th scope="col" class="px-4 md:px-8 py-4 font-semibold">Status</th>
+                <th scope="col" class="px-4 md:px-8 py-4 font-semibold text-right">Valor</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/5">
+
+              <!-- Row 1: Amazon AWS Terminal -->
+              <tr class="hover:bg-white/5 transition-colors cursor-pointer">
+                <td class="px-4 md:px-8 py-4 text-sm text-on-surface-variant" data-label="Data">12 Out 2023</td>
+                <td class="px-4 md:px-8 py-4 td-description">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-8 h-8 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary flex-shrink-0"
+                      aria-hidden="true"
+                    >
+                      <span class="material-symbols-outlined text-lg">shopping_bag</span>
+                    </div>
+                    <span class="font-medium text-sm">Amazon AWS Terminal</span>
+                  </div>
+                </td>
+                <td class="px-4 md:px-8 py-4" data-label="Categoria">
+                  <span class="px-3 py-1 rounded-full bg-surface-container-highest text-[10px] font-bold uppercase tracking-wider border border-white/5">
+                    Serviços
+                  </span>
+                </td>
+                <td class="px-4 md:px-8 py-4" data-label="Status">
+                  <span class="flex items-center gap-2 text-[10px] font-bold text-primary uppercase">
+                    <span class="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_rgba(114,254,143,0.6)]" aria-hidden="true"></span>
+                    Concluído
+                  </span>
+                </td>
+                <td class="px-4 md:px-8 py-4 text-right font-bold text-on-surface" data-label="Valor">R$ 245,00</td>
+              </tr>
+
+              <!-- Row 2: Recebimento Dividendos -->
+              <tr class="hover:bg-white/5 transition-colors cursor-pointer">
+                <td class="px-4 md:px-8 py-4 text-sm text-on-surface-variant" data-label="Data">11 Out 2023</td>
+                <td class="px-4 md:px-8 py-4 td-description">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-8 h-8 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary flex-shrink-0"
+                      aria-hidden="true"
+                    >
+                      <span class="material-symbols-outlined text-lg">payments</span>
+                    </div>
+                    <span class="font-medium text-sm">Recebimento Dividendos</span>
+                  </div>
+                </td>
+                <td class="px-4 md:px-8 py-4" data-label="Categoria">
+                  <span class="px-3 py-1 rounded-full bg-surface-container-highest text-[10px] font-bold uppercase tracking-wider border border-white/5">
+                    Investimentos
+                  </span>
+                </td>
+                <td class="px-4 md:px-8 py-4" data-label="Status">
+                  <span class="flex items-center gap-2 text-[10px] font-bold text-primary uppercase">
+                    <span class="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_rgba(114,254,143,0.6)]" aria-hidden="true"></span>
+                    Concluído
+                  </span>
+                </td>
+                <td class="px-4 md:px-8 py-4 text-right font-bold text-primary" data-label="Valor">+ R$ 1.200,00</td>
+              </tr>
+
+              <!-- Row 3: Skyline Restaurant -->
+              <tr class="hover:bg-white/5 transition-colors cursor-pointer">
+                <td class="px-4 md:px-8 py-4 text-sm text-on-surface-variant" data-label="Data">10 Out 2023</td>
+                <td class="px-4 md:px-8 py-4 td-description">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-8 h-8 rounded-lg bg-surface-container-highest flex items-center justify-center text-error flex-shrink-0"
+                      aria-hidden="true"
+                    >
+                      <span class="material-symbols-outlined text-lg">restaurant</span>
+                    </div>
+                    <span class="font-medium text-sm">Skyline Restaurant</span>
+                  </div>
+                </td>
+                <td class="px-4 md:px-8 py-4" data-label="Categoria">
+                  <span class="px-3 py-1 rounded-full bg-surface-container-highest text-[10px] font-bold uppercase tracking-wider border border-white/5">
+                    Alimentação
+                  </span>
+                </td>
+                <td class="px-4 md:px-8 py-4" data-label="Status">
+                  <span class="flex items-center gap-2 text-[10px] font-bold text-outline uppercase">
+                    <span class="w-1.5 h-1.5 rounded-full bg-outline" aria-hidden="true"></span>
+                    Pendente
+                  </span>
+                </td>
+                <td class="px-4 md:px-8 py-4 text-right font-bold text-on-surface" data-label="Valor">R$ 580,20</td>
+              </tr>
+
+              <!-- Row 4: Shell Gas Station -->
+              <tr class="hover:bg-white/5 transition-colors cursor-pointer">
+                <td class="px-4 md:px-8 py-4 text-sm text-on-surface-variant" data-label="Data">09 Out 2023</td>
+                <td class="px-4 md:px-8 py-4 td-description">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-8 h-8 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary flex-shrink-0"
+                      aria-hidden="true"
+                    >
+                      <span class="material-symbols-outlined text-lg">directions_car</span>
+                    </div>
+                    <span class="font-medium text-sm">Shell Gas Station</span>
+                  </div>
+                </td>
+                <td class="px-4 md:px-8 py-4" data-label="Categoria">
+                  <span class="px-3 py-1 rounded-full bg-surface-container-highest text-[10px] font-bold uppercase tracking-wider border border-white/5">
+                    Transporte
+                  </span>
+                </td>
+                <td class="px-4 md:px-8 py-4" data-label="Status">
+                  <span class="flex items-center gap-2 text-[10px] font-bold text-primary uppercase">
+                    <span class="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_rgba(114,254,143,0.6)]" aria-hidden="true"></span>
+                    Concluído
+                  </span>
+                </td>
+                <td class="px-4 md:px-8 py-4 text-right font-bold text-on-surface" data-label="Valor">R$ 320,00</td>
+              </tr>
+
+              <!-- Row 5: Condomínio Residencial -->
+              <tr class="hover:bg-white/5 transition-colors cursor-pointer">
+                <td class="px-4 md:px-8 py-4 text-sm text-on-surface-variant" data-label="Data">08 Out 2023</td>
+                <td class="px-4 md:px-8 py-4 td-description">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-8 h-8 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary flex-shrink-0"
+                      aria-hidden="true"
+                    >
+                      <span class="material-symbols-outlined text-lg">home</span>
+                    </div>
+                    <span class="font-medium text-sm">Condomínio Residencial</span>
+                  </div>
+                </td>
+                <td class="px-4 md:px-8 py-4" data-label="Categoria">
+                  <span class="px-3 py-1 rounded-full bg-surface-container-highest text-[10px] font-bold uppercase tracking-wider border border-white/5">
+                    Moradia
+                  </span>
+                </td>
+                <td class="px-4 md:px-8 py-4" data-label="Status">
+                  <span class="flex items-center gap-2 text-[10px] font-bold text-primary uppercase">
+                    <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+                    Concluído
+                  </span>
+                </td>
+                <td class="px-4 md:px-8 py-4 text-right font-bold text-on-surface" data-label="Valor">R$ 1.850,00</td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Card footer micro-strip -->
+        <div class="px-4 md:px-8 py-4 border-t border-white/5 bg-surface-container/30 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1 flex-shrink-0">
+          <p class="text-[10px] text-outline uppercase tracking-[0.2em]">Criptografia de nível militar ponta a ponta</p>
+          <p class="text-[10px] text-outline uppercase tracking-[0.2em]">Sincronizado há 2 min</p>
+        </div>
+
+      </section>
+    </div>
+
+  </main>
+
+</body>
+</html>

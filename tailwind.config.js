@@ -1,0 +1,71 @@
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "secondary-dim": "#6deca8",
+        "on-error-container": "#ffd2c8",
+        "surface-container-lowest": "#000000",
+        "tertiary-dim": "#00d4ee",
+        "inverse-on-surface": "#565555",
+        "on-primary-fixed": "#004a1c",
+        "on-primary-container": "#002a0c",
+        "on-tertiary-container": "#004d58",
+        "primary": "#72fe8f",
+        "primary-container": "#1cb853",
+        "on-primary-fixed-variant": "#006a2b",
+        "secondary": "#7cfbb5",
+        "error-dim": "#d53d18",
+        "surface-container-low": "#131313",
+        "on-secondary": "#005e39",
+        "inverse-surface": "#fcf9f8",
+        "surface-bright": "#2c2c2c",
+        "primary-dim": "#63ef82",
+        "surface-tint": "#72fe8f",
+        "surface": "#0e0e0e",
+        "surface-container-highest": "#262626",
+        "on-background": "#ffffff",
+        "on-error": "#450900",
+        "outline-variant": "#484848",
+        "outline": "#767575",
+        "secondary-fixed-dim": "#6deca8",
+        "on-tertiary-fixed-variant": "#005763",
+        "background": "#0e0e0e",
+        "on-secondary-container": "#e2ffe9",
+        "tertiary-container": "#0fe3ff",
+        "on-tertiary": "#005762",
+        "surface-container-high": "#1f2020",
+        "inverse-primary": "#006e2d",
+        "on-surface": "#ffffff",
+        "tertiary-fixed": "#0fe3ff",
+        "on-tertiary-fixed": "#003840",
+        "error": "#ff7351",
+        "error-container": "#b92902",
+        "surface-variant": "#262626",
+        "surface-container": "#191a1a",
+        "tertiary-fixed-dim": "#00d4ee",
+        "on-surface-variant": "#adaaaa",
+        "on-secondary-fixed-variant": "#006940",
+        "on-secondary-fixed": "#00492b",
+        "secondary-container": "#006d42",
+        "primary-fixed": "#72fe8f",
+        "on-primary": "#005f26",
+        "tertiary": "#88ebff",
+        "secondary-fixed": "#7cfbb5",
+        "primary-fixed-dim": "#63ef82",
+        "surface-dim": "#0e0e0e"
+      },
+      fontFamily: {
+        "headline": ["Manrope", "sans-serif"],
+        "body": ["Inter", "sans-serif"],
+        "label": ["Inter", "sans-serif"]
+      },
+      borderRadius: {
+        DEFAULT: "0.25rem",
+        lg: "0.5rem",
+        xl: "0.75rem",
+        full: "9999px"
+      }
+    }
+  }
+};
